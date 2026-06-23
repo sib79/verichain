@@ -1,0 +1,65 @@
+# crypto-config.yaml
+# ---------------------------------------------------------------------------
+# cryptogen template for the Degree Attestation network (dev/test convenience).
+# For production prefer Fabric CA (see scripts/registerEnroll.sh and FABRIC_NETWORK.md);
+# cryptogen is fine for local bring-up but does not model real CA registration flows.
+#
+# Generate with:  cryptogen generate --config=./crypto-config.yaml --output=organizations
+# ---------------------------------------------------------------------------
+
+OrdererOrgs:
+  - Name: Orderer
+    Domain: degree-attest.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer0
+        SANS:
+          - localhost
+      - Hostname: orderer1
+        SANS:
+          - localhost
+      - Hostname: orderer2
+        SANS:
+          - localhost
+
+PeerOrgs:
+  - Name: Univ1
+    Domain: univ1.degree-attest.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+    # Users: registrar + 2 student client identities are created as "users".
+    Users:
+      Count: 3
+
+  - Name: Univ2
+    Domain: univ2.degree-attest.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+    Users:
+      Count: 2
+
+  - Name: Emp1
+    Domain: emp1.degree-attest.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+    Users:
+      Count: 1
+
+  - Name: Emp2
+    Domain: emp2.degree-attest.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+    Users:
+      Count: 1

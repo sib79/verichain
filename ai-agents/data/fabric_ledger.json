@@ -1,0 +1,39 @@
+{
+  "vc:cred:valid-001": {
+    "docType": "degree",
+    "credentialId": "vc:cred:valid-001",
+    "credentialHash": "1228f62c4f1383372bcdd034456a4efe18463e87a41ab5c2df6d63cf19f7d2cb",
+    "commitment": "ped:04ab119c91",
+    "issuerMspId": "MITMSP",
+    "issuerSignature": "base64:mock_mit_signature_001",
+    "status": "ACTIVE",
+    "issuedAt": "2026-05-30T14:02:11Z",
+    "revocation": null
+  },
+  "vc:cred:tampered-002": {
+    "docType": "degree",
+    "credentialId": "vc:cred:tampered-002",
+    "credentialHash": "6e6836b378495e4148afc8b9079b949f7852073b225df3901890ebdbbe952332",
+    "commitment": "ped:04ab119c92",
+    "issuerMspId": "StanfordMSP",
+    "issuerSignature": "base64:mock_stanford_signature_002",
+    "status": "ACTIVE",
+    "issuedAt": "2026-06-01T10:00:00Z",
+    "revocation": null
+  },
+  "vc:cred:revoked-003": {
+    "docType": "degree",
+    "credentialId": "vc:cred:revoked-003",
+    "credentialHash": "02f6ac44c8602b3e23eb8a319f3f3999e4673cc5aca2a03b9569aa5f82c9f71b",
+    "commitment": "ped:04ab119c93",
+    "issuerMspId": "MITMSP",
+    "issuerSignature": "base64:mock_mit_signature_003",
+    "status": "REVOKED",
+    "issuedAt": "2026-05-15T09:30:00Z",
+    "revocation": {
+      "reasonHash": "sha256:revocation_reason_duplicate",
+      "revokedBy": "mit-msp::registrar-0427",
+      "revokedAt": "2026-06-19T11:00:00Z"
+    }
+  }
+}

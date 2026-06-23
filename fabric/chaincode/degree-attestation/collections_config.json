@@ -1,0 +1,14 @@
+[
+  {
+    "name": "degreePrivateDetails",
+    "policy": "OR('Univ1MSP.member', 'Univ2MSP.member')",
+    "requiredPeerCount": 1,
+    "maxPeerCount": 2,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true,
+    "endorsementPolicy": {
+      "signaturePolicy": "OR('Univ1MSP.peer', 'Univ2MSP.peer')"
+    }
+  }
+]

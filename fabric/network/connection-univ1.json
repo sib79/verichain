@@ -1,0 +1,77 @@
+{
+  "name": "degree-attestation-univ1",
+  "version": "1.0.0",
+  "description": "Connection profile for Univ1MSP clients (Fabric Gateway / SDK).",
+  "client": {
+    "organization": "Univ1",
+    "connection": {
+      "timeout": {
+        "peer": { "endorser": "300" },
+        "orderer": "300"
+      }
+    }
+  },
+  "organizations": {
+    "Univ1": {
+      "mspid": "Univ1MSP",
+      "peers": ["peer0.univ1.degree-attest.com"],
+      "certificateAuthorities": ["ca.univ1"]
+    }
+  },
+  "peers": {
+    "peer0.univ1.degree-attest.com": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "organizations/peerOrganizations/univ1.degree-attest.com/tlsca/tlsca.univ1.degree-attest.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.univ1.degree-attest.com",
+        "hostnameOverride": "peer0.univ1.degree-attest.com",
+        "grpc.keepalive_time_ms": 120000
+      }
+    }
+  },
+  "orderers": {
+    "orderer0.degree-attest.com": {
+      "url": "grpcs://localhost:7050",
+      "tlsCACerts": {
+        "path": "organizations/ordererOrganizations/degree-attest.com/tlsca/tlsca.degree-attest.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "orderer0.degree-attest.com",
+        "hostnameOverride": "orderer0.degree-attest.com"
+      }
+    }
+  },
+  "certificateAuthorities": {
+    "ca.univ1": {
+      "url": "https://localhost:7054",
+      "caName": "ca-univ1",
+      "tlsCACerts": {
+        "path": "organizations/fabric-ca/univ1/ca-cert.pem"
+      },
+      "httpOptions": {
+        "verify": false
+      },
+      "registrar": [
+        {
+          "enrollId": "admin",
+          "enrollSecret": "adminpw"
+        }
+      ]
+    }
+  },
+  "channels": {
+    "degree-channel": {
+      "orderers": ["orderer0.degree-attest.com"],
+      "peers": {
+        "peer0.univ1.degree-attest.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        }
+      }
+    }
+  }
+}

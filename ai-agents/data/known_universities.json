@@ -1,0 +1,285 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "source": "VeriChain curated registry (seed data — wire to CHEA/UNESCO API in production)",
+    "updatedAt": "2026-06-20T00:00:00Z",
+    "totalRecords": 25
+  },
+  "universities": [
+    {
+      "id": "MIT",
+      "name": "Massachusetts Institute of Technology",
+      "aliases": ["MIT", "Massachusetts Institute of Technology", "MIT University"],
+      "country": "US",
+      "domainPatterns": ["*.mit.edu", "mit.edu"],
+      "mspIds": ["MITMSP"],
+      "accreditationBody": "NECHE",
+      "founded": 1861,
+      "verified": true
+    },
+    {
+      "id": "STANFORD",
+      "name": "Stanford University",
+      "aliases": ["Stanford", "Stanford Univ", "Leland Stanford Junior University"],
+      "country": "US",
+      "domainPatterns": ["*.stanford.edu", "stanford.edu"],
+      "mspIds": ["StanfordMSP"],
+      "accreditationBody": "WSCUC",
+      "founded": 1885,
+      "verified": true
+    },
+    {
+      "id": "HARVARD",
+      "name": "Harvard University",
+      "aliases": ["Harvard", "Harvard Univ", "Harvard College"],
+      "country": "US",
+      "domainPatterns": ["*.harvard.edu", "harvard.edu"],
+      "mspIds": ["HarvardMSP"],
+      "accreditationBody": "NECHE",
+      "founded": 1636,
+      "verified": true
+    },
+    {
+      "id": "OXFORD",
+      "name": "University of Oxford",
+      "aliases": ["Oxford", "Oxford University", "Univ of Oxford"],
+      "country": "GB",
+      "domainPatterns": ["*.ox.ac.uk", "ox.ac.uk"],
+      "mspIds": ["OxfordMSP"],
+      "accreditationBody": "QAA",
+      "founded": 1096,
+      "verified": true
+    },
+    {
+      "id": "CAMBRIDGE",
+      "name": "University of Cambridge",
+      "aliases": ["Cambridge", "Cambridge University"],
+      "country": "GB",
+      "domainPatterns": ["*.cam.ac.uk", "cam.ac.uk"],
+      "mspIds": ["CambridgeMSP"],
+      "accreditationBody": "QAA",
+      "founded": 1209,
+      "verified": true
+    },
+    {
+      "id": "CALTECH",
+      "name": "California Institute of Technology",
+      "aliases": ["Caltech", "California Institute of Technology"],
+      "country": "US",
+      "domainPatterns": ["*.caltech.edu", "caltech.edu"],
+      "mspIds": ["CaltechMSP"],
+      "accreditationBody": "WSCUC",
+      "founded": 1891,
+      "verified": true
+    },
+    {
+      "id": "ETH_ZURICH",
+      "name": "ETH Zurich",
+      "aliases": ["ETH Zurich", "Swiss Federal Institute of Technology", "ETHZ"],
+      "country": "CH",
+      "domainPatterns": ["*.ethz.ch", "ethz.ch"],
+      "mspIds": ["ETHZurichMSP"],
+      "accreditationBody": "AAQ",
+      "founded": 1855,
+      "verified": true
+    },
+    {
+      "id": "UCL",
+      "name": "University College London",
+      "aliases": ["UCL", "University College London"],
+      "country": "GB",
+      "domainPatterns": ["*.ucl.ac.uk", "ucl.ac.uk"],
+      "mspIds": ["UCLMSP"],
+      "accreditationBody": "QAA",
+      "founded": 1826,
+      "verified": true
+    },
+    {
+      "id": "IMPERIAL",
+      "name": "Imperial College London",
+      "aliases": ["Imperial", "Imperial College", "Imperial College London"],
+      "country": "GB",
+      "domainPatterns": ["*.imperial.ac.uk", "imperial.ac.uk"],
+      "mspIds": ["ImperialMSP"],
+      "accreditationBody": "QAA",
+      "founded": 1907,
+      "verified": true
+    },
+    {
+      "id": "NUS",
+      "name": "National University of Singapore",
+      "aliases": ["NUS", "National University of Singapore"],
+      "country": "SG",
+      "domainPatterns": ["*.nus.edu.sg", "nus.edu.sg"],
+      "mspIds": ["NUSMSP"],
+      "accreditationBody": "MOE-SG",
+      "founded": 1905,
+      "verified": true
+    },
+    {
+      "id": "TORONTO",
+      "name": "University of Toronto",
+      "aliases": ["U of T", "University of Toronto", "UofT"],
+      "country": "CA",
+      "domainPatterns": ["*.utoronto.ca", "utoronto.ca"],
+      "mspIds": ["TorontoMSP"],
+      "accreditationBody": "AUCC",
+      "founded": 1827,
+      "verified": true
+    },
+    {
+      "id": "TU_DELFT",
+      "name": "Delft University of Technology",
+      "aliases": ["TU Delft", "Delft University", "Technische Universiteit Delft"],
+      "country": "NL",
+      "domainPatterns": ["*.tudelft.nl", "tudelft.nl"],
+      "mspIds": ["TUDelftMSP"],
+      "accreditationBody": "NVAO",
+      "founded": 1842,
+      "verified": true
+    },
+    {
+      "id": "COLUMBIA",
+      "name": "Columbia University",
+      "aliases": ["Columbia", "Columbia University in the City of New York"],
+      "country": "US",
+      "domainPatterns": ["*.columbia.edu", "columbia.edu"],
+      "mspIds": ["ColumbiaMSP"],
+      "accreditationBody": "MSCHE",
+      "founded": 1754,
+      "verified": true
+    },
+    {
+      "id": "CMU",
+      "name": "Carnegie Mellon University",
+      "aliases": ["CMU", "Carnegie Mellon"],
+      "country": "US",
+      "domainPatterns": ["*.cmu.edu", "cmu.edu"],
+      "mspIds": ["CMUMSP"],
+      "accreditationBody": "MSCHE",
+      "founded": 1900,
+      "verified": true
+    },
+    {
+      "id": "TOKYO",
+      "name": "University of Tokyo",
+      "aliases": ["UTokyo", "Tokyo University", "University of Tokyo"],
+      "country": "JP",
+      "domainPatterns": ["*.u-tokyo.ac.jp", "u-tokyo.ac.jp"],
+      "mspIds": ["UTokyoMSP"],
+      "accreditationBody": "NIAD-QE",
+      "founded": 1877,
+      "verified": true
+    },
+    {
+      "id": "PEKING",
+      "name": "Peking University",
+      "aliases": ["PKU", "Peking University", "Beijing University"],
+      "country": "CN",
+      "domainPatterns": ["*.pku.edu.cn", "pku.edu.cn"],
+      "mspIds": ["PekingMSP"],
+      "accreditationBody": "MOE-CN",
+      "founded": 1898,
+      "verified": true
+    },
+    {
+      "id": "AUS",
+      "name": "American University of Sharjah",
+      "aliases": ["AUS", "American University of Sharjah"],
+      "country": "AE",
+      "domainPatterns": ["*.aus.edu", "aus.edu"],
+      "mspIds": ["AUSMSP"],
+      "accreditationBody": "CAA-UAE",
+      "founded": 1997,
+      "verified": true
+    },
+    {
+      "id": "LUMS",
+      "name": "Lahore University of Management Sciences",
+      "aliases": ["LUMS"],
+      "country": "PK",
+      "domainPatterns": ["*.lums.edu.pk", "lums.edu.pk"],
+      "mspIds": ["LUMSMSP"],
+      "accreditationBody": "HEC-PK",
+      "founded": 1984,
+      "verified": true
+    },
+    {
+      "id": "IIT_BOMBAY",
+      "name": "Indian Institute of Technology Bombay",
+      "aliases": ["IIT Bombay", "IITB", "IIT-B"],
+      "country": "IN",
+      "domainPatterns": ["*.iitb.ac.in", "iitb.ac.in"],
+      "mspIds": ["IITBombayMSP"],
+      "accreditationBody": "NAAC",
+      "founded": 1958,
+      "verified": true
+    },
+    {
+      "id": "MELBOURNE",
+      "name": "University of Melbourne",
+      "aliases": ["UniMelb", "University of Melbourne", "Melbourne University"],
+      "country": "AU",
+      "domainPatterns": ["*.unimelb.edu.au", "unimelb.edu.au"],
+      "mspIds": ["MelbourneMSP"],
+      "accreditationBody": "TEQSA",
+      "founded": 1853,
+      "verified": true
+    },
+    {
+      "id": "UBC",
+      "name": "University of British Columbia",
+      "aliases": ["UBC", "University of British Columbia"],
+      "country": "CA",
+      "domainPatterns": ["*.ubc.ca", "ubc.ca"],
+      "mspIds": ["UBCMSP"],
+      "accreditationBody": "AUCC",
+      "founded": 1908,
+      "verified": true
+    },
+    {
+      "id": "SORBONNE",
+      "name": "Sorbonne University",
+      "aliases": ["Sorbonne", "Universite de Paris", "Universite Sorbonne"],
+      "country": "FR",
+      "domainPatterns": ["*.sorbonne-universite.fr"],
+      "mspIds": ["SorbonneMSP"],
+      "accreditationBody": "HCERES",
+      "founded": 1257,
+      "verified": true
+    },
+    {
+      "id": "PRINCETON",
+      "name": "Princeton University",
+      "aliases": ["Princeton"],
+      "country": "US",
+      "domainPatterns": ["*.princeton.edu", "princeton.edu"],
+      "mspIds": ["PrincetonMSP"],
+      "accreditationBody": "MSCHE",
+      "founded": 1746,
+      "verified": true
+    },
+    {
+      "id": "YALE",
+      "name": "Yale University",
+      "aliases": ["Yale"],
+      "country": "US",
+      "domainPatterns": ["*.yale.edu", "yale.edu"],
+      "mspIds": ["YaleMSP"],
+      "accreditationBody": "NECHE",
+      "founded": 1701,
+      "verified": true
+    },
+    {
+      "id": "LSE",
+      "name": "London School of Economics and Political Science",
+      "aliases": ["LSE", "London School of Economics"],
+      "country": "GB",
+      "domainPatterns": ["*.lse.ac.uk", "lse.ac.uk"],
+      "mspIds": ["LSEMSP"],
+      "accreditationBody": "QAA",
+      "founded": 1895,
+      "verified": true
+    }
+  ]
+}

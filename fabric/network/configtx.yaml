@@ -1,0 +1,236 @@
+# configtx.yaml
+# ---------------------------------------------------------------------------
+# Channel & genesis configuration for the Degree Attestation network.
+# Target: Hyperledger Fabric 2.5 LTS (no system channel; channel created via the
+# orderer channel-participation API / osnadmin using a genesis BLOCK).
+#
+# Generate the application channel genesis block:
+#   configtxgen -profile DegreeChannel -outputBlock ./channel-artifacts/degree-channel.block -channelID degree-channel
+#
+# Anchor peer updates are configured here via per-org AnchorPeers and applied
+# automatically because the genesis block already carries them in 2.5.
+# ---------------------------------------------------------------------------
+
+################################################################################
+# Organizations
+################################################################################
+Organizations:
+  - &OrdererOrg
+    Name: OrdererMSP
+    ID: OrdererMSP
+    MSPDir: ../network/organizations/ordererOrganizations/degree-attest.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Writers:
+        Type: Signature
+        Rule: "OR('OrdererMSP.member')"
+      Admins:
+        Type: Signature
+        Rule: "OR('OrdererMSP.admin')"
+    OrdererEndpoints:
+      - orderer0.degree-attest.com:7050
+      - orderer1.degree-attest.com:8050
+      - orderer2.degree-attest.com:9050
+
+  - &Univ1
+    Name: Univ1MSP
+    ID: Univ1MSP
+    MSPDir: ../network/organizations/peerOrganizations/univ1.degree-attest.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Univ1MSP.admin', 'Univ1MSP.peer', 'Univ1MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Univ1MSP.admin', 'Univ1MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Univ1MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Univ1MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.univ1.degree-attest.com
+        Port: 7051
+
+  - &Univ2
+    Name: Univ2MSP
+    ID: Univ2MSP
+    MSPDir: ../network/organizations/peerOrganizations/univ2.degree-attest.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Univ2MSP.admin', 'Univ2MSP.peer', 'Univ2MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Univ2MSP.admin', 'Univ2MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Univ2MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Univ2MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.univ2.degree-attest.com
+        Port: 9051
+
+  - &Emp1
+    Name: Emp1MSP
+    ID: Emp1MSP
+    MSPDir: ../network/organizations/peerOrganizations/emp1.degree-attest.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Emp1MSP.admin', 'Emp1MSP.peer', 'Emp1MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Emp1MSP.admin', 'Emp1MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Emp1MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Emp1MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.emp1.degree-attest.com
+        Port: 11051
+
+  - &Emp2
+    Name: Emp2MSP
+    ID: Emp2MSP
+    MSPDir: ../network/organizations/peerOrganizations/emp2.degree-attest.com/msp
+    Policies:
+      Readers:
+        Type: Signature
+        Rule: "OR('Emp2MSP.admin', 'Emp2MSP.peer', 'Emp2MSP.client')"
+      Writers:
+        Type: Signature
+        Rule: "OR('Emp2MSP.admin', 'Emp2MSP.client')"
+      Admins:
+        Type: Signature
+        Rule: "OR('Emp2MSP.admin')"
+      Endorsement:
+        Type: Signature
+        Rule: "OR('Emp2MSP.peer')"
+    AnchorPeers:
+      - Host: peer0.emp2.degree-attest.com
+        Port: 13051
+
+################################################################################
+# Capabilities (Fabric 2.5 LTS)
+################################################################################
+Capabilities:
+  Channel: &ChannelCapabilities
+    V2_0: true
+  Orderer: &OrdererCapabilities
+    V2_0: true
+  Application: &ApplicationCapabilities
+    V2_5: true
+
+################################################################################
+# Application defaults
+################################################################################
+Application: &ApplicationDefaults
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    LifecycleEndorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+    Endorsement:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Endorsement"
+  Capabilities:
+    <<: *ApplicationCapabilities
+
+################################################################################
+# Orderer defaults (Raft)
+################################################################################
+Orderer: &OrdererDefaults
+  OrdererType: etcdraft
+  EtcdRaft:
+    Consenters:
+      - Host: orderer0.degree-attest.com
+        Port: 7050
+        ClientTLSCert: ../network/organizations/ordererOrganizations/degree-attest.com/orderers/orderer0.degree-attest.com/tls/server.crt
+        ServerTLSCert: ../network/organizations/ordererOrganizations/degree-attest.com/orderers/orderer0.degree-attest.com/tls/server.crt
+      - Host: orderer1.degree-attest.com
+        Port: 8050
+        ClientTLSCert: ../network/organizations/ordererOrganizations/degree-attest.com/orderers/orderer1.degree-attest.com/tls/server.crt
+        ServerTLSCert: ../network/organizations/ordererOrganizations/degree-attest.com/orderers/orderer1.degree-attest.com/tls/server.crt
+      - Host: orderer2.degree-attest.com
+        Port: 9050
+        ClientTLSCert: ../network/organizations/ordererOrganizations/degree-attest.com/orderers/orderer2.degree-attest.com/tls/server.crt
+        ServerTLSCert: ../network/organizations/ordererOrganizations/degree-attest.com/orderers/orderer2.degree-attest.com/tls/server.crt
+  # Block-cutting parameters: tuned for low-latency issuance while still batching.
+  BatchTimeout: 2s
+  BatchSize:
+    MaxMessageCount: 50
+    AbsoluteMaxBytes: 10 MB
+    PreferredMaxBytes: 2 MB
+  Organizations:
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+    BlockValidation:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+
+################################################################################
+# Channel defaults
+################################################################################
+Channel: &ChannelDefaults
+  Policies:
+    Readers:
+      Type: ImplicitMeta
+      Rule: "ANY Readers"
+    Writers:
+      Type: ImplicitMeta
+      Rule: "ANY Writers"
+    Admins:
+      Type: ImplicitMeta
+      Rule: "MAJORITY Admins"
+  Capabilities:
+    <<: *ChannelCapabilities
+
+################################################################################
+# Profiles
+################################################################################
+Profiles:
+  # Single profile that produces the application-channel genesis block for
+  # degree-channel. All four peer orgs are members; the ordering service is the
+  # 3-node Raft cluster defined above.
+  DegreeChannel:
+    <<: *ChannelDefaults
+    Orderer:
+      <<: *OrdererDefaults
+      Organizations:
+        - *OrdererOrg
+      Capabilities:
+        <<: *OrdererCapabilities
+    Application:
+      <<: *ApplicationDefaults
+      Organizations:
+        - *Univ1
+        - *Univ2
+        - *Emp1
+        - *Emp2
+      Capabilities:
+        <<: *ApplicationCapabilities

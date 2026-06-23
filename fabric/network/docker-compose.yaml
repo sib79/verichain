@@ -1,0 +1,398 @@
+# docker-compose.yaml
+# ---------------------------------------------------------------------------
+# Degree Attestation network: 3 Raft orderers, 4 peers (Univ1, Univ2, Emp1, Emp2),
+# one CouchDB per peer, and a CLI container. Target images: Hyperledger Fabric 2.5.
+#
+# Crypto material is expected under ./organizations (cryptogen or Fabric CA output).
+# Bring up with: docker compose -f docker-compose.yaml up -d
+# ---------------------------------------------------------------------------
+
+version: "3.7"
+
+volumes:
+  orderer0.degree-attest.com:
+  orderer1.degree-attest.com:
+  orderer2.degree-attest.com:
+  peer0.univ1.degree-attest.com:
+  peer0.univ2.degree-attest.com:
+  peer0.emp1.degree-attest.com:
+  peer0.emp2.degree-attest.com:
+
+networks:
+  degree-net:
+    name: degree-net
+
+services:
+  # =========================================================================
+  # Ordering service (Raft, 3 nodes)
+  # =========================================================================
+  orderer0.degree-attest.com:
+    container_name: orderer0.degree-attest.com
+    image: hyperledger/fabric-orderer:2.5
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=7050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:7053
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+    working_dir: /root
+    command: orderer
+    volumes:
+      - ./organizations/ordererOrganizations/degree-attest.com/orderers/orderer0.degree-attest.com/msp:/var/hyperledger/orderer/msp
+      - ./organizations/ordererOrganizations/degree-attest.com/orderers/orderer0.degree-attest.com/tls:/var/hyperledger/orderer/tls
+      - orderer0.degree-attest.com:/var/hyperledger/production/orderer
+    ports:
+      - "7050:7050"
+      - "7053:7053"
+      - "9443:9443"
+    networks:
+      - degree-net
+
+  orderer1.degree-attest.com:
+    container_name: orderer1.degree-attest.com
+    image: hyperledger/fabric-orderer:2.5
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=8050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:8053
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+    working_dir: /root
+    command: orderer
+    volumes:
+      - ./organizations/ordererOrganizations/degree-attest.com/orderers/orderer1.degree-attest.com/msp:/var/hyperledger/orderer/msp
+      - ./organizations/ordererOrganizations/degree-attest.com/orderers/orderer1.degree-attest.com/tls:/var/hyperledger/orderer/tls
+      - orderer1.degree-attest.com:/var/hyperledger/production/orderer
+    ports:
+      - "8050:8050"
+      - "8053:8053"
+    networks:
+      - degree-net
+
+  orderer2.degree-attest.com:
+    container_name: orderer2.degree-attest.com
+    image: hyperledger/fabric-orderer:2.5
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - ORDERER_GENERAL_LISTENADDRESS=0.0.0.0
+      - ORDERER_GENERAL_LISTENPORT=9050
+      - ORDERER_GENERAL_LOCALMSPID=OrdererMSP
+      - ORDERER_GENERAL_LOCALMSPDIR=/var/hyperledger/orderer/msp
+      - ORDERER_GENERAL_BOOTSTRAPMETHOD=none
+      - ORDERER_CHANNELPARTICIPATION_ENABLED=true
+      - ORDERER_GENERAL_TLS_ENABLED=true
+      - ORDERER_GENERAL_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_GENERAL_CLUSTER_CLIENTCERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_GENERAL_CLUSTER_CLIENTPRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_GENERAL_CLUSTER_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_LISTENADDRESS=0.0.0.0:9053
+      - ORDERER_ADMIN_TLS_ENABLED=true
+      - ORDERER_ADMIN_TLS_CERTIFICATE=/var/hyperledger/orderer/tls/server.crt
+      - ORDERER_ADMIN_TLS_PRIVATEKEY=/var/hyperledger/orderer/tls/server.key
+      - ORDERER_ADMIN_TLS_ROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_ADMIN_TLS_CLIENTROOTCAS=[/var/hyperledger/orderer/tls/ca.crt]
+      - ORDERER_OPERATIONS_LISTENADDRESS=0.0.0.0:9443
+    working_dir: /root
+    command: orderer
+    volumes:
+      - ./organizations/ordererOrganizations/degree-attest.com/orderers/orderer2.degree-attest.com/msp:/var/hyperledger/orderer/msp
+      - ./organizations/ordererOrganizations/degree-attest.com/orderers/orderer2.degree-attest.com/tls:/var/hyperledger/orderer/tls
+      - orderer2.degree-attest.com:/var/hyperledger/production/orderer
+    ports:
+      - "9050:9050"
+      - "9053:9053"
+    networks:
+      - degree-net
+
+  # =========================================================================
+  # CouchDB state databases (one per peer)
+  # =========================================================================
+  couchdb.univ1:
+    container_name: couchdb.univ1
+    image: couchdb:3.3.3
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "5984:5984"
+    networks:
+      - degree-net
+
+  couchdb.univ2:
+    container_name: couchdb.univ2
+    image: couchdb:3.3.3
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "6984:5984"
+    networks:
+      - degree-net
+
+  couchdb.emp1:
+    container_name: couchdb.emp1
+    image: couchdb:3.3.3
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "7984:5984"
+    networks:
+      - degree-net
+
+  couchdb.emp2:
+    container_name: couchdb.emp2
+    image: couchdb:3.3.3
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=adminpw
+    ports:
+      - "8984:5984"
+    networks:
+      - degree-net
+
+  # =========================================================================
+  # Peers
+  # =========================================================================
+  peer0.univ1.degree-attest.com:
+    container_name: peer0.univ1.degree-attest.com
+    image: hyperledger/fabric-peer:2.5
+    depends_on:
+      - couchdb.univ1
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.univ1.degree-attest.com
+      - CORE_PEER_ADDRESS=peer0.univ1.degree-attest.com:7051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:7051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.univ1.degree-attest.com:7052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:7052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.univ1.degree-attest.com:7051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.univ1.degree-attest.com:7051
+      - CORE_PEER_LOCALMSPID=Univ1MSP
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_LEDGER_STATE_STATEDATABASE=CouchDB
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=couchdb.univ1:5984
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME=admin
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD=adminpw
+      - CORE_OPERATIONS_LISTENADDRESS=0.0.0.0:9444
+      - CORE_PEER_GOSSIP_USELEADERELECTION=true
+      - CORE_PEER_GOSSIP_ORGLEADER=false
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=degree-net
+    working_dir: /root
+    command: peer node start
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ./organizations/peerOrganizations/univ1.degree-attest.com/peers/peer0.univ1.degree-attest.com/msp:/etc/hyperledger/fabric/msp
+      - ./organizations/peerOrganizations/univ1.degree-attest.com/peers/peer0.univ1.degree-attest.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.univ1.degree-attest.com:/var/hyperledger/production
+    ports:
+      - "7051:7051"
+      - "9444:9444"
+    networks:
+      - degree-net
+
+  peer0.univ2.degree-attest.com:
+    container_name: peer0.univ2.degree-attest.com
+    image: hyperledger/fabric-peer:2.5
+    depends_on:
+      - couchdb.univ2
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.univ2.degree-attest.com
+      - CORE_PEER_ADDRESS=peer0.univ2.degree-attest.com:9051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:9051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.univ2.degree-attest.com:9052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:9052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.univ2.degree-attest.com:9051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.univ2.degree-attest.com:9051
+      - CORE_PEER_LOCALMSPID=Univ2MSP
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_LEDGER_STATE_STATEDATABASE=CouchDB
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=couchdb.univ2:5984
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME=admin
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD=adminpw
+      - CORE_OPERATIONS_LISTENADDRESS=0.0.0.0:9445
+      - CORE_PEER_GOSSIP_USELEADERELECTION=true
+      - CORE_PEER_GOSSIP_ORGLEADER=false
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=degree-net
+    working_dir: /root
+    command: peer node start
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ./organizations/peerOrganizations/univ2.degree-attest.com/peers/peer0.univ2.degree-attest.com/msp:/etc/hyperledger/fabric/msp
+      - ./organizations/peerOrganizations/univ2.degree-attest.com/peers/peer0.univ2.degree-attest.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.univ2.degree-attest.com:/var/hyperledger/production
+    ports:
+      - "9051:9051"
+      - "9445:9445"
+    networks:
+      - degree-net
+
+  peer0.emp1.degree-attest.com:
+    container_name: peer0.emp1.degree-attest.com
+    image: hyperledger/fabric-peer:2.5
+    depends_on:
+      - couchdb.emp1
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.emp1.degree-attest.com
+      - CORE_PEER_ADDRESS=peer0.emp1.degree-attest.com:11051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:11051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.emp1.degree-attest.com:11052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:11052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.emp1.degree-attest.com:11051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.emp1.degree-attest.com:11051
+      - CORE_PEER_LOCALMSPID=Emp1MSP
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_LEDGER_STATE_STATEDATABASE=CouchDB
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=couchdb.emp1:5984
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME=admin
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD=adminpw
+      - CORE_OPERATIONS_LISTENADDRESS=0.0.0.0:9446
+      - CORE_PEER_GOSSIP_USELEADERELECTION=true
+      - CORE_PEER_GOSSIP_ORGLEADER=false
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=degree-net
+    working_dir: /root
+    command: peer node start
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ./organizations/peerOrganizations/emp1.degree-attest.com/peers/peer0.emp1.degree-attest.com/msp:/etc/hyperledger/fabric/msp
+      - ./organizations/peerOrganizations/emp1.degree-attest.com/peers/peer0.emp1.degree-attest.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.emp1.degree-attest.com:/var/hyperledger/production
+    ports:
+      - "11051:11051"
+      - "9446:9446"
+    networks:
+      - degree-net
+
+  peer0.emp2.degree-attest.com:
+    container_name: peer0.emp2.degree-attest.com
+    image: hyperledger/fabric-peer:2.5
+    depends_on:
+      - couchdb.emp2
+    environment:
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=peer0.emp2.degree-attest.com
+      - CORE_PEER_ADDRESS=peer0.emp2.degree-attest.com:13051
+      - CORE_PEER_LISTENADDRESS=0.0.0.0:13051
+      - CORE_PEER_CHAINCODEADDRESS=peer0.emp2.degree-attest.com:13052
+      - CORE_PEER_CHAINCODELISTENADDRESS=0.0.0.0:13052
+      - CORE_PEER_GOSSIP_BOOTSTRAP=peer0.emp2.degree-attest.com:13051
+      - CORE_PEER_GOSSIP_EXTERNALENDPOINT=peer0.emp2.degree-attest.com:13051
+      - CORE_PEER_LOCALMSPID=Emp2MSP
+      - CORE_PEER_MSPCONFIGPATH=/etc/hyperledger/fabric/msp
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_TLS_CERT_FILE=/etc/hyperledger/fabric/tls/server.crt
+      - CORE_PEER_TLS_KEY_FILE=/etc/hyperledger/fabric/tls/server.key
+      - CORE_PEER_TLS_ROOTCERT_FILE=/etc/hyperledger/fabric/tls/ca.crt
+      - CORE_PEER_PROFILE_ENABLED=false
+      - CORE_LEDGER_STATE_STATEDATABASE=CouchDB
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_COUCHDBADDRESS=couchdb.emp2:5984
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_USERNAME=admin
+      - CORE_LEDGER_STATE_COUCHDBCONFIG_PASSWORD=adminpw
+      - CORE_OPERATIONS_LISTENADDRESS=0.0.0.0:9447
+      - CORE_PEER_GOSSIP_USELEADERELECTION=true
+      - CORE_PEER_GOSSIP_ORGLEADER=false
+      - CORE_CHAINCODE_EXECUTETIMEOUT=300s
+      - CORE_VM_ENDPOINT=unix:///host/var/run/docker.sock
+      - CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE=degree-net
+    working_dir: /root
+    command: peer node start
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ./organizations/peerOrganizations/emp2.degree-attest.com/peers/peer0.emp2.degree-attest.com/msp:/etc/hyperledger/fabric/msp
+      - ./organizations/peerOrganizations/emp2.degree-attest.com/peers/peer0.emp2.degree-attest.com/tls:/etc/hyperledger/fabric/tls
+      - peer0.emp2.degree-attest.com:/var/hyperledger/production
+    ports:
+      - "13051:13051"
+      - "9447:9447"
+    networks:
+      - degree-net
+
+  # =========================================================================
+  # CLI (peer + osnadmin tooling) for channel & chaincode operations
+  # =========================================================================
+  cli:
+    container_name: cli
+    image: hyperledger/fabric-tools:2.5
+    tty: true
+    stdin_open: true
+    environment:
+      - GOPATH=/opt/gopath
+      - FABRIC_LOGGING_SPEC=INFO
+      - CORE_PEER_ID=cli
+      - CORE_PEER_ADDRESS=peer0.univ1.degree-attest.com:7051
+      - CORE_PEER_LOCALMSPID=Univ1MSP
+      - CORE_PEER_TLS_ENABLED=true
+      - CORE_PEER_TLS_ROOTCERT_FILE=/opt/gopath/src/github.com/hyperledger/fabric/peer/organizations/peerOrganizations/univ1.degree-attest.com/peers/peer0.univ1.degree-attest.com/tls/ca.crt
+      - CORE_PEER_MSPCONFIGPATH=/opt/gopath/src/github.com/hyperledger/fabric/peer/organizations/peerOrganizations/univ1.degree-attest.com/users/Admin@univ1.degree-attest.com/msp
+    working_dir: /opt/gopath/src/github.com/hyperledger/fabric/peer
+    command: /bin/bash
+    volumes:
+      - /var/run/docker.sock:/host/var/run/docker.sock
+      - ./organizations:/opt/gopath/src/github.com/hyperledger/fabric/peer/organizations
+      - ./channel-artifacts:/opt/gopath/src/github.com/hyperledger/fabric/peer/channel-artifacts
+      - ../chaincode:/opt/gopath/src/github.com/hyperledger/fabric/peer/chaincode
+      - ../scripts:/opt/gopath/src/github.com/hyperledger/fabric/peer/scripts
+    depends_on:
+      - peer0.univ1.degree-attest.com
+      - peer0.univ2.degree-attest.com
+      - peer0.emp1.degree-attest.com
+      - peer0.emp2.degree-attest.com
+    networks:
+      - degree-net

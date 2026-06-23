@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --background: #020208;
+  --foreground: #ffffff;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-cyber-bg: hsl(224, 71%, 4%);
+  --color-cyber-panel: hsla(222, 47%, 11%, 0.45);
+  --color-cyber-border: hsla(217, 32%, 18%, 0.5);
+  --color-cyber-emerald: hsl(160, 100%, 50%);
+  --color-cyber-indigo: hsl(263, 90%, 51%);
+  --color-cyber-crimson: hsl(342, 100%, 50%);
+  --color-cyber-amber: hsl(45, 100%, 50%);
+  
+  --shadow-neon: 0 0 15px hsla(263, 90%, 51%, 0.35);
+  --shadow-emerald: 0 0 15px hsla(160, 100%, 50%, 0.35);
+  --shadow-crimson: 0 0 15px hsla(342, 100%, 50%, 0.35);
+}
+
+@utility cyber-panel {
+  background-color: var(--color-cyber-panel);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--color-cyber-border);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-neon);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@utility cyber-glow-border-emerald {
+  border: 1px solid rgba(0, 255, 204, 0.5);
+  box-shadow: var(--shadow-emerald);
+}
+
+@utility cyber-glow-border-crimson {
+  border: 1px solid rgba(255, 0, 85, 0.5);
+  box-shadow: var(--shadow-crimson);
+}
+
+@utility cyber-console-text {
+  font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}

@@ -1,0 +1,64 @@
+{
+  "credentials": {
+    "vc:cred:valid-001": {
+      "credentialId": "vc:cred:valid-001",
+      "universityRef": "MITMSP",
+      "status": "ACTIVE",
+      "degree": {
+        "type": "Bachelor of Science",
+        "field": "Computer Science",
+        "classification": "First Class Honours",
+        "gpa": 3.91,
+        "conferredOn": "2026-05-30"
+      },
+      "student": {
+        "fullName": "Aanya Patel",
+        "email": "aanya@mit.edu",
+        "nationalIdHash": "sha256:national_id_aanya"
+      }
+    },
+    "vc:cred:tampered-002": {
+      "credentialId": "vc:cred:tampered-002",
+      "universityRef": "StanfordMSP",
+      "status": "ACTIVE",
+      "degree": {
+        "type": "Master of Science",
+        "field": "Artificial Intelligence",
+        "classification": "Distinction",
+        "gpa": 4.0,
+        "conferredOn": "2026-06-01"
+      },
+      "student": {
+        "fullName": "John Doe",
+        "email": "johndoe@stanford.edu",
+        "nationalIdHash": "sha256:national_id_john"
+      }
+    },
+    "vc:cred:revoked-003": {
+      "credentialId": "vc:cred:revoked-003",
+      "universityRef": "MITMSP",
+      "status": "REVOKED",
+      "degree": {
+        "type": "Bachelor of Arts",
+        "field": "Economics",
+        "classification": "Second Class Upper",
+        "gpa": 3.5,
+        "conferredOn": "2026-05-15"
+      },
+      "student": {
+        "fullName": "Bob Smith",
+        "email": "bob@mit.edu",
+        "nationalIdHash": "sha256:national_id_bob"
+      },
+      "revocation": {
+        "reasonHash": "sha256:revocation_reason_duplicate",
+        "revokedBy": "mit-msp::registrar-0427",
+        "revokedAt": "2026-06-19T11:00:00Z"
+      },
+      "syncSource": "fabric-ledger",
+      "syncedAt": "2026-06-20T07:08:22Z"
+    }
+  },
+  "audit_entries": [],
+  "ai_agent_runs": []
+}
